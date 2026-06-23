@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>North Aura — Présentation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600;700&display=swap');
+
+  :root{
+    --night:#070b1a;
+    --night2:#0d1530;
+    --aurora-teal:#33e0c2;
+    --aurora-violet:#9d6bff;
+    --aurora-green:#5dffb0;
+    --snow:#f3f6fb;
+    --ice:#aebbd6;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html,body{
+    width:100%;
+    height:100%;
+    background:var(--night);
+    overflow:hidden;
+    font-family:'Inter',sans-serif;
+  }
+
+  .stage{
+    position:relative;
+    width:100%;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    isolation:isolate;
+  }
+
+  /* ---- Real aurora photo background ---- */
+  .bg-photo{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    background-image:url('https://images.unsplash.com/photo-1747633126452-dee49902fc6e?fm=jpg&q=80&w=2400&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    animation:kenburns 38s ease-in-out infinite alternate;
+  }
+  @keyframes kenburns{
+    0%{ transform:scale(1) translate(0,0); }
+    100%{ transform:scale(1.12) translate(-1.5%,-1%); }
+  }
+
+  /* ---- Animated aurora wave tint over the photo ---- */
+  .aurora{
+    position:absolute;
+    inset:-10%;
+    z-index:1;
+    filter:blur(70px) saturate(160%);
+    opacity:0.55;
+  }
+  .aurora span{
+    position:absolute;
+    border-radius:50%;
+    mix-blend-mode:color-dodge;
+  }
+  .a1{
+    width:60vw;height:60vw;
+    top:-15%;left:-10%;
+    background:radial-gradient(circle at 30% 30%, var(--aurora-teal), transparent 70%);
+    animation:drift1 22s ease-in-out infinite;
+  }
+  .a2{
+    width:55vw;height:55vw;
+    top:10%;right:-15%;
+    background:radial-gradient(circle at 70% 40%, var(--aurora-violet), transparent 70%);
+    animation:drift2 26s ease-in-out infinite;
+  }
+  .a3{
+    width:50vw;height:50vw;
+    bottom:-20%;left:20%;
+    background:radial-gradient(circle at 50% 60%, var(--aurora-green), transparent 70%);
+    animation:drift3 30s ease-in-out infinite;
+  }
+  @keyframes drift1{
+    0%,100%{ transform:translate(0,0) scale(1); }
+    50%{ transform:translate(8%,6%) scale(1.15); }
+  }
+  @keyframes drift2{
+    0%,100%{ transform:translate(0,0) scale(1); }
+    50%{ transform:translate(-10%,8%) scale(1.1); }
+  }
+  @keyframes drift3{
+    0%,100%{ transform:translate(0,0) scale(1); }
+    50%{ transform:translate(6%,-10%) scale(1.2); }
+  }
+
+  /* ---- Snowfall ---- */
+  .snow{
+    position:absolute;
+    inset:0;
+    z-index:2;
+    pointer-events:none;
+  }
+  .flake{
+    position:absolute;
+    top:-5%;
+    background:var(--snow);
+    border-radius:50%;
+    opacity:0.55;
+    animation:fall linear infinite;
+  }
+  @keyframes fall{
+    to{ transform:translateY(110vh); }
+  }
+
+  /* ---- Vignette to keep content readable ---- */
+  .vignette{
+    position:absolute;
+    inset:0;
+    z-index:3;
+    background:radial-gradient(circle at 50% 45%, rgba(7,11,26,0.25) 0%, rgba(7,11,26,0.6) 60%, rgba(7,11,26,0.93) 100%);
+  }
+
+  /* ---- Content ---- */
+  .content{
+    position:relative;
+    z-index:4;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap:34px;
+    padding:40px;
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--aurora-teal);
+    opacity:0.85;
+  }
+
+  h1{
+    font-family:'Syne',sans-serif;
+    font-weight:800;
+    font-size:clamp(48px, 9vw, 110px);
+    line-height:0.95;
+    letter-spacing:-0.01em;
+    background:linear-gradient(100deg, var(--snow) 20%, var(--aurora-teal) 50%, var(--aurora-violet) 80%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  .sub{
+    font-size:17px;
+    font-weight:300;
+    color:var(--ice);
+    max-width:520px;
+    line-height:1.5;
+  }
+
+  .qr-card{
+    margin-top:8px;
+    padding:28px;
+    border-radius:24px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.12);
+    backdrop-filter:blur(18px);
+    box-shadow:0 0 60px rgba(93,255,176,0.08), 0 0 0 1px rgba(255,255,255,0.03) inset;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:18px;
+  }
+
+  #qrcode{
+    background:var(--snow);
+    padding:14px;
+    border-radius:14px;
+    line-height:0;
+  }
+
+  .url{
+    font-family:'JetBrains Mono', monospace;
+    font-size:14px;
+    color:var(--snow);
+    letter-spacing:0.02em;
+    opacity:0.9;
+  }
+
+  .scan-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--aurora-violet);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .aurora span, .flake{ animation:none !important; }
+  }
+
+  /* ---- Polaroid photo accents ---- */
+  .polaroid{
+    position:absolute;
+    z-index:5;
+    width:260px;
+    background:#fbfaf6;
+    padding:14px 14px 20px;
+    border-radius:6px;
+    box-shadow:0 24px 55px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.06);
+    opacity:0;
+    animation:polaroidIn 1s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .polaroid img{
+    display:block;
+    width:100%;
+    height:192px;
+    object-fit:cover;
+    border-radius:2px;
+  }
+  .polaroid figcaption{
+    font-family:'Caveat',cursive;
+    font-size:25px;
+    color:#1b2240;
+    text-align:center;
+    margin-top:10px;
+    line-height:1;
+  }
+
+  .p1{ top:5%; left:4%; transform:rotate(-9deg); animation-delay:.3s; }
+  .p2{ top:6%; right:4%; transform:rotate(7deg); animation-delay:.6s; }
+  .p3{ bottom:4%; left:5%; transform:rotate(6deg); animation-delay:.9s; }
+
+  @keyframes polaroidIn{
+    from{ opacity:0; transform:translateY(24px) rotate(var(--rot,0deg)) scale(.94); }
+    to{ opacity:1; transform:translateY(0) rotate(var(--rot,0deg)) scale(1); }
+  }
+  .p1{ --rot:-9deg; }
+  .p2{ --rot:7deg; }
+  .p3{ --rot:6deg; }
+
+  @media (max-width:1100px){
+    .polaroid{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="bg-photo"></div>
+  <div class="aurora">
+    <span class="a1"></span>
+    <span class="a2"></span>
+    <span class="a3"></span>
+  </div>
+
+  <div class="snow" id="snow"></div>
+  <div class="vignette"></div>
+
+  <!-- Polaroid 1 — Vraie photo : aurore boréale sur forêt -->
+  <figure class="polaroid p1">
+    <img src="https://images.unsplash.com/photo-1747633126452-dee49902fc6e?fm=jpg&q=70&w=640w=640&h=480h=480&fit=crop&auto=format" alt="Aurore boréale sur une forêt" loading="lazy">
+    <figcaption>aurore boréale</figcaption>
+  </figure>
+
+  <!-- Polaroid 2 — Vraie photo : forêt enneigée sous ciel étoilé -->
+  <figure class="polaroid p2">
+    <img src="https://images.unsplash.com/photo-1463780324318-d1a8ddc05a11?fm=jpg&q=70&w=640w=640&h=480h=480&fit=crop&auto=format" alt="Forêt enneigée sous un ciel étoilé" loading="lazy">
+    <figcaption>nuit polaire</figcaption>
+  </figure>
+
+  <!-- Polaroid 3 — Vraie photo : flocons de neige en macro -->
+  <figure class="polaroid p3">
+    <img src="https://images.unsplash.com/photo-1551566275-cb2aecf91916?fm=jpg&q=70&w=640w=640&h=480h=480&fit=crop&auto=format" alt="Flocons de neige en gros plan" loading="lazy">
+    <figcaption>givre &amp; silence</figcaption>
+  </figure>
+
+  <div class="content">
+    <div class="eyebrow">Projet · Hiver 2026</div>
+    <h1>NORTH<br>AURA</h1>
+    <p class="sub">Découvrez le site en scannant le code ci-dessous, ou rendez-vous directement sur l'adresse indiquée.</p>
+
+    <div class="qr-card">
+      <span class="scan-label">Scanner pour visiter</span>
+      <div id="qrcode"></div>
+      <div class="url" id="url-label">radzer65-jpg.github.io/mon-site</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  // ---- QR code ----
+  const siteUrl = "https://radzer65-jpg.github.io/mon-site/";
+  document.getElementById('url-label').textContent = siteUrl.replace(/^https?:\/\//,'').replace(/\/$/,'');
+  new QRCode(document.getElementById("qrcode"), {
+    text: siteUrl,
+    width: 200,
+    height: 200,
+    colorDark: "#070b1a",
+    colorLight: "#f3f6fb",
+    correctLevel: QRCode.CorrectLevel.H
+  });
+
+  // ---- Snowfall ----
+  const snowContainer = document.getElementById('snow');
+  const flakeCount = 90;
+  for(let i=0;i<flakeCount;i++){
+    const f = document.createElement('div');
+    f.className = 'flake';
+    const size = Math.random()*6 + 2;
+    f.style.width = size+'px';
+    f.style.height = size+'px';
+    f.style.left = Math.random()*100+'%';
+    f.style.animationDuration = (Math.random()*10 + 8)+'s';
+    f.style.animationDelay = (Math.random()*10)+'s';
+    f.style.opacity = Math.random()*0.5 + 0.35;
+    if(size > 5){ f.style.filter = 'blur(0.5px)'; }
+    snowContainer.appendChild(f);
+  }
+</script>
+
+</body>
+</html>
